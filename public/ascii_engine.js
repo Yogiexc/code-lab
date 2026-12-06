@@ -223,3 +223,29 @@ class AsciiArtEngine {
 }
 
 window.AsciiArtEngine = AsciiArtEngine;
+
+// Declarative <ascii-art> Web Component (ascii.rest pattern)
+if (typeof HTMLElement !== 'undefined' && typeof customElements !== 'undefined') {
+  class AsciiArtElement extends HTMLElement {
+    connectedCallback() {
+      const preset = this.getAttribute('preset') || 'torus';
+      const fps = parseInt(this.getAttribute('fps') || '18', 10);
+
+      this.style.display = 'block';
+      this.style.fontFamily = 'var(--font-mono, monospace)';
+      this.style.whiteSpace = 'pre';
+      this.style.lineHeight = '1.15';
+      this.style.letterSpacing = '0.05em';
+
+      this.engine = new AsciiArtEngine(this, { preset, fps });
+    }
+
+    disconnectedCallback() {
+      if (this.engine) this.engine.stop();
+    }
+  }
+
+  if (!customElements.get('ascii-art')) {
+    customElements.define('ascii-art', AsciiArtElement);
+  }
+}
