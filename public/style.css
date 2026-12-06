@@ -821,3 +821,47 @@ footer a {
 footer a:hover {
   color: #fff;
 }
+
+/* =============================================================================
+   Animated ASCII Art Studio (ascii.rest inspired)
+   ============================================================================= */
+.ascii-studio-section {
+  margin: 2rem 0;
+}
+
+.ascii-studio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.ascii-controls-bar {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ascii-viewport-box {
+  background: #000000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 280px;
+}
+
+.ascii-canvas-pre {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  margin: 0;
+  user-select: text;
+  white-space: pre;
+}
