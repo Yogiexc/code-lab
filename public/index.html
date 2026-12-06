@@ -168,6 +168,45 @@ git push origin feature-branch</pre>
       </div>
     </section>
 
+    <!-- Animated ASCII Art Studio (ascii.rest inspired) -->
+    <section class="ascii-studio-section">
+      <div class="workbench-card">
+        <div class="ascii-studio-header">
+          <div>
+            <span class="game-tag">public / ascii_engine.js (&lt;ascii-art&gt;)</span>
+            <h2 class="card-title" style="margin-top: 0.4rem;">Animated ASCII Art Studio</h2>
+            <p class="card-desc" style="margin-bottom: 0;">
+              Dependency-free procedural ASCII renderer with declarative <code>&lt;ascii-art&gt;</code> web component.
+            </p>
+          </div>
+          <div class="ascii-controls-bar">
+            <button id="btn-ascii-pause" class="btn-nokia-tool">Pause</button>
+            <button id="btn-ascii-copy" class="btn-nokia-tool">Copy Frame</button>
+          </div>
+        </div>
+
+        <div class="nokia-tab-selector" id="ascii-preset-tabs">
+          <button class="nokia-tab is-selected" data-preset="torus">Torus 3D</button>
+          <button class="nokia-tab" data-preset="cube">Cube 3D</button>
+          <button class="nokia-tab" data-preset="wave">Sine Wave</button>
+          <button class="nokia-tab" data-preset="matrix">Matrix Rain</button>
+          <button class="nokia-tab" data-preset="pulse">EKG Pulse</button>
+        </div>
+
+        <div class="ascii-viewport-box">
+          <pre id="ascii-studio-canvas" class="ascii-canvas-pre"></pre>
+        </div>
+
+        <div class="nokia-footer-meta" style="margin-top: 0.75rem;">
+          <span>Component: <code>&lt;ascii-art preset="torus" fps="18"&gt;&lt;/ascii-art&gt;</code></span>
+          <label style="display: flex; align-items: center; gap: 0.5rem;">
+            <span>FPS: <strong id="ascii-fps-val">18</strong></span>
+            <input type="range" id="ascii-fps-slider" min="6" max="45" value="18" style="accent-color: #fff;">
+          </label>
+        </div>
+      </div>
+    </section>
+
     <!-- Live Profile Inspector Section -->
     <section class="inspector-section">
       <div class="workbench-card">
@@ -202,11 +241,12 @@ git push origin feature-branch</pre>
     </footer>
   </div>
 
-  <script src="app.js?v=2.8.0"></script>
-  <script src="nokia_audio.js?v=2.8.0"></script>
-  <script src="nokia_suite.js?v=2.8.0"></script>
-  <script src="profile_inspector.js?v=2.8.0"></script>
-  <script src="terminal_console.js?v=2.8.0"></script>
+  <script src="app.js?v=3.1.0"></script>
+  <script src="nokia_audio.js?v=3.1.0"></script>
+  <script src="nokia_suite.js?v=3.1.0"></script>
+  <script src="profile_inspector.js?v=3.1.0"></script>
+  <script src="terminal_console.js?v=3.1.0"></script>
+  <script src="ascii_engine.js?v=3.1.0"></script>
   <script>
     // LCD filter toggle & audio tune hook
     document.addEventListener('DOMContentLoaded', () => {
@@ -234,6 +274,49 @@ git push origin feature-branch</pre>
         tuneBtn.addEventListener('click', () => {
           window.nokiaAudio.playNokiaTune();
         });
+      }
+
+      // Initialize Animated ASCII Art Studio
+      if (window.AsciiArtEngine) {
+        const asciiEngine = new window.AsciiArtEngine('ascii-studio-canvas', { preset: 'torus', fps: 18 });
+        const pauseBtn = document.getElementById('btn-ascii-pause');
+        const copyBtn = document.getElementById('btn-ascii-copy');
+        const fpsSlider = document.getElementById('ascii-fps-slider');
+        const fpsVal = document.getElementById('ascii-fps-val');
+
+        document.querySelectorAll('#ascii-preset-tabs .nokia-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('#ascii-preset-tabs .nokia-tab').forEach(t => t.classList.remove('is-selected'));
+            tab.classList.add('is-selected');
+            asciiEngine.setPreset(tab.dataset.preset);
+          });
+        });
+
+        if (pauseBtn) {
+          pauseBtn.addEventListener('click', () => {
+            const isPaused = asciiEngine.togglePause();
+            pauseBtn.innerText = isPaused ? 'Resume' : 'Pause';
+          });
+        }
+
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            const canvasEl = document.getElementById('ascii-studio-canvas');
+            if (canvasEl) {
+              navigator.clipboard.writeText(canvasEl.textContent);
+              copyBtn.innerText = 'Copied';
+              setTimeout(() => { copyBtn.innerText = 'Copy Frame'; }, 1500);
+            }
+          });
+        }
+
+        if (fpsSlider && fpsVal) {
+          fpsSlider.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value, 10);
+            fpsVal.innerText = val;
+            asciiEngine.setFps(val);
+          });
+        }
       }
     });
   </script>
