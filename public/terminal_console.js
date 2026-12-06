@@ -24,7 +24,7 @@ Available system commands:
   uptime      - Session uptime and load status
   ls          - Directory structure inspection
   clear       - Clear terminal output stream
-  stats       - View high score records of Nokia arcade games\n  theme       - Switch CRT display tint (green, amber, reset)\n  sponsor     - View GitHub Sponsors maintainer link & tiers\n  exit        - Close this terminal overlay`,
+  stats       - View high score records of Nokia arcade games\n  theme       - Switch CRT display tint (green, amber, reset)\n  sponsor     - View GitHub Sponsors maintainer link & tiers\n  ascii       - Render live ASCII art frame (torus, cube, wave, matrix, pulse)\n  exit        - Close this terminal overlay`,
       arch: () => `
 [ARCHITECTURAL MATRIX]
   L0: x86-64 Machine Assembly (NASM ALU Registers)
@@ -186,6 +186,18 @@ STATUS    : Operational (Vercel Live CDN)`,
           'Benefit    : Public Sponsor Badge on GitHub Profile'
         ].join('\n');
       },
+      ascii: (preset) => {
+        const p = (preset || 'torus').toLowerCase().trim();
+        if (!window.AsciiArtEngine) return 'ASCII Engine offline.';
+        const temp = new window.AsciiArtEngine(document.createElement('div'), { preset: 'torus', fps: 1 });
+        temp.stop();
+        if (!temp.presets[p]) {
+          return 'Usage: ascii <torus|cube|wave|matrix|pulse>';
+        }
+        temp.setPreset(p);
+        return temp.presets[p]();
+      },
+
       exit: () => {
         this.toggle(false);
         return 'Terminal closed.';
