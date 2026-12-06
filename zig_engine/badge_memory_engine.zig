@@ -58,6 +58,13 @@ pub fn getGalaxyBrainTier(answer_count: u32) BadgeTier {
     return .locked;
 }
 
+/// Map normalized luminance (0..255) to 1-bit monochrome ASCII glyph
+pub fn mapLuminanceToAscii(lum: u8) u8 {
+    const ramp = " .:-=+*#%@";
+    const idx = (@as(usize, lum) * (ramp.len - 1)) / 255;
+    return ramp[idx];
+}
+
 pub fn main() !void {
     const stdout = std.io.getStdOut().writer();
     try stdout.print("=== GitBadge Low-Level Zig Engine Active ===\n", .{});
