@@ -48,9 +48,13 @@ Embedded gaming engine strictly adhering to a 1-bit monochrome black-and-white L
 
 ### 4. Interactive UNIX Terminal Console
 - Global Quake-style drop-down console accessible via the backquote key or navigation bar trigger.
-- Internal commands: `help`, `neofetch`, `cowsay`, `fortune`, `matrix`, `uptime`, `ls`, `arch`, `games`, `badges`, `stats`, `theme`, `sponsor`, `tune`, `whoami`, `clear`, and `exit`.
+- Internal commands: `help`, `neofetch`, `cowsay`, `fortune`, `matrix`, `uptime`, `ls`, `arch`, `games`, `badges`, `stats`, `theme`, `sponsor`, `ascii`, `tune`, `whoami`, `clear`, and `exit`.
 
-### 5. Signature and Milestone Workbench
+### 5. Animated ASCII Art Studio
+- Dependency-free procedural ASCII animation engine (`public/ascii_engine.js`) with declarative `<ascii-art>` custom web component support.
+- Includes real-time 3D Torus, 3D Cube, Harmonic Sine Wave, Matrix Rain, and EKG Pulse presets with adjustable FPS, pause/resume, and frame-copy controls.
+
+### 6. Signature and Milestone Workbench
 - **Co-Authored-By Generator**: Produces RFC-compliant Git trailers for collaborative achievements such as Pair Extraordinaire.
 - **Milestone Threshold Calculator**: Real-time progression estimation for tiered badges (Bronze, Silver, Gold).
 
@@ -85,6 +89,7 @@ code-lab/
 │   ├── nokia_audio.js                # Web Audio API 8-bit synthesizer
 │   ├── nokia_suite.js                # Retro gaming suite runtime (8-in-1)
 │   ├── profile_inspector.js          # REST API audit, receipt, and PNG export
+│   ├── ascii_engine.js               # Procedural ASCII art & <ascii-art> component
 │   └── terminal_console.js           # Interactive UNIX shell overlay
 ├── package.json                      # GitHub Packages registry configuration
 └── vercel.json                       # Production deployment specification
