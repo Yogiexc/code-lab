@@ -936,3 +936,18 @@ footer a:hover {
   min-width: 90px;
   text-align: right;
 }
+
+/* =============================================================================
+   Global CRT & Monochrome Display Themes
+   ============================================================================= */
+body.theme-green {
+  filter: sepia(1) hue-rotate(85deg) saturate(2.8);
+}
+
+body.theme-amber {
+  filter: sepia(1) hue-rotate(5deg) saturate(3.5);
+}
+
+body.theme-inverted {
+  filter: invert(1) hue-rotate(180deg);
+}
