@@ -24,7 +24,7 @@ Available system commands:
   uptime      - Session uptime and load status
   ls          - Directory structure inspection
   clear       - Clear terminal output stream
-  stats       - View high score records of Nokia arcade games\n  theme       - Switch CRT display tint (green, amber, reset)\n  sponsor     - View GitHub Sponsors maintainer link & tiers\n  ascii       - Render live ASCII art frame (torus, cube, wave, matrix, pulse)\n  exit        - Close this terminal overlay`,
+  stats       - View high score records of Nokia arcade games\n  theme       - Switch CRT display tint (green, amber, reset)\n  sponsor     - View GitHub Sponsors maintainer link & tiers\n  ascii       - Render live ASCII art frame (torus, cube, wave, matrix, pulse)\n  alu         - Evaluate 8-bit bitwise ALU math (e.g. alu xor 172 53)\n  exit        - Close this terminal overlay`,
       arch: () => `
 [ARCHITECTURAL MATRIX]
   L0: x86-64 Machine Assembly (NASM ALU Registers)
@@ -186,6 +186,24 @@ STATUS    : Operational (Vercel Live CDN)`,
           'Benefit    : Public Sponsor Badge on GitHub Profile'
         ].join('\n');
       },
+      alu: (args) => {
+        const parts = (args || '').trim().split(/\s+/);
+        if (parts.length < 2 || !window.BitwiseAluSimulator) {
+          return 'Usage: alu <and|or|xor|shl|shr|not> <regA> [regB]\n  Example: alu xor 172 53';
+        }
+        const op = parts[0].toUpperCase();
+        const a = parseInt(parts[1], 10) || 0;
+        const b = parseInt(parts[2] || '0', 10) || 0;
+        const sim = new window.BitwiseAluSimulator();
+        sim.setRegA(a);
+        sim.setRegB(b);
+        sim.setOp(op);
+        const res = sim.evaluate();
+        const fmt = sim.formatByte(res);
+        const fl = sim.getFlags(res);
+        return `[ALU ${op}] A=${a} B=${b}\n  OUT: ${fmt.dec} (${fmt.hex} / 0b${fmt.bin})\n  FLAGS: ZF=${fl.ZF} PF=${fl.PF} SF=${fl.SF} POPCNT=${fl.POPCNT}`;
+      },
+
       ascii: (preset) => {
         const p = (preset || 'torus').toLowerCase().trim();
         if (!window.AsciiArtEngine) return 'ASCII Engine offline.';
