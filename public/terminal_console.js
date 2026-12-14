@@ -24,7 +24,7 @@ Available system commands:
   uptime      - Session uptime and load status
   ls          - Directory structure inspection
   clear       - Clear terminal output stream
-  stats       - View high score records of Nokia arcade games\n  theme       - Switch CRT display tint (green, amber, reset)\n  sponsor     - View GitHub Sponsors maintainer link & tiers\n  ascii       - Render live ASCII art frame (torus, cube, wave, matrix, pulse)\n  alu         - Evaluate 8-bit bitwise ALU math (e.g. alu xor 172 53)\n  exit        - Close this terminal overlay`,
+  stats       - View high score records of Nokia arcade games\n  theme       - Switch CRT display tint (green, amber, reset)\n  sponsor     - View GitHub Sponsors maintainer link & tiers\n  ascii       - Render live ASCII art frame (torus, cube, wave, matrix, pulse)\n  alu         - Evaluate 8-bit bitwise ALU math (e.g. alu xor 172 53)\n  clear-scores- Reset all Nokia arcade high scores\n  exit        - Close this terminal overlay`,
       arch: () => `
 [ARCHITECTURAL MATRIX]
   L0: x86-64 Machine Assembly (NASM ALU Registers)
@@ -214,6 +214,14 @@ STATUS    : Operational (Vercel Live CDN)`,
         }
         temp.setPreset(p);
         return temp.presets[p]();
+      },
+
+      'clear-scores': () => {
+        const ids = ['snake', 'space', 'bounce', 'carrom', 'cricket', 'pong', 'flappy', 'slug'];
+        ids.forEach(id => localStorage.removeItem('nokia_hiscore_' + id));
+        const hiEl = document.getElementById('nokia-hiscore');
+        if (hiEl) hiEl.innerText = '0';
+        return 'All Nokia 8-in-1 arcade high scores have been reset to 0.';
       },
 
       exit: () => {
