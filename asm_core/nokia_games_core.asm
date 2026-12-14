@@ -195,3 +195,27 @@ _nokia_pong_deflect:
     xor     eax, eax
     xor     edx, edx                ; Miss
     ret
+
+; ------------------------------------------------------------------------------
+; 10. 16-bit Bitwise POPCOUNT & Even Parity Check
+; Input : RDI = 16-bit unsigned value
+; Output: RAX = Number of set bits (0-16), RDX = 1 if even parity, 0 if odd
+; ------------------------------------------------------------------------------
+global _alu_popcount_16
+_alu_popcount_16:
+    mov     ecx, edi
+    and     ecx, 0xFFFF
+    xor     eax, eax
+.loop:
+    test    ecx, ecx
+    jz      .done
+    mov     ebx, ecx
+    and     ebx, 1
+    add     eax, ebx
+    shr     ecx, 1
+    jmp     .loop
+.done:
+    mov     edx, eax
+    and     edx, 1
+    xor     edx, 1                  ; 1 if even, 0 if odd
+    ret
