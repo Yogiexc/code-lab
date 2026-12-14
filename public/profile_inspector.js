@@ -25,6 +25,9 @@ async function inspectGitHubProfile() {
     const publicRepos = data.public_repos || 0;
     const totalStars = repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
     const hasDiscussions = repos.some(r => r.has_discussions);
+    const createdYear = data.created_at ? new Date(data.created_at).getFullYear() : new Date().getFullYear();
+    const accountAge = Math.max(0, new Date().getFullYear() - createdYear);
+    const starsPerRepo = publicRepos > 0 ? (totalStars / publicRepos).toFixed(2) : '0.00';
 
     // Calculate score & criteria
     const estPullShark = publicRepos > 2 ? 'Active (Eligible)' : 'Pending';
@@ -56,6 +59,14 @@ async function inspectGitHubProfile() {
           <div class="insp-metric">
             <span class="m-lbl">Starstruck Status</span>
             <span class="m-val">${estStarstruck}</span>
+          </div>
+          <div class="insp-metric">
+            <span class="m-lbl">Account Age</span>
+            <span class="m-val">${accountAge} yrs</span>
+          </div>
+          <div class="insp-metric">
+            <span class="m-lbl">Stars / Repo</span>
+            <span class="m-val">${starsPerRepo}</span>
           </div>
         </div>
 
