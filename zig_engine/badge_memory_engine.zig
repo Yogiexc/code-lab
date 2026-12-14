@@ -65,6 +65,15 @@ pub fn mapLuminanceToAscii(lum: u8) u8 {
     return ramp[idx];
 }
 
+/// Bitwise left/right rotation for 8-bit register values
+pub fn rotl8(val: u8, shift: u3) u8 {
+    return std.math.rotl(u8, val, shift);
+}
+
+pub fn rotr8(val: u8, shift: u3) u8 {
+    return std.math.rotr(u8, val, shift);
+}
+
 pub fn main() !void {
     const stdout = std.io.getStdOut().writer();
     try stdout.print("=== GitBadge Low-Level Zig Engine Active ===\n", .{});
