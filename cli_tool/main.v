@@ -72,6 +72,10 @@ fn main() {
 
 	if os.args.len > 1 {
 		query := os.args[1]
+		if query == '--json' {
+			println('{"status":"ok","badges_count":${guides.len}}')
+			return
+		}
 		for g in guides {
 			if g.id == query {
 				println('Badge      : ${g.title}')
