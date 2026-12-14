@@ -201,7 +201,38 @@ function initCalculator() {
   }
 }
 
+function initThemeSwitcher() {
+  const btn = document.getElementById("btn-nav-theme");
+  const themes = [
+    { cls: "", label: "Theme: Mono" },
+    { cls: "theme-green", label: "Theme: Green" },
+    { cls: "theme-amber", label: "Theme: Amber" },
+    { cls: "theme-inverted", label: "Theme: Invert" }
+  ];
+
+  let idx = parseInt(localStorage.getItem("codelab_theme_idx") || "0", 10);
+  if (isNaN(idx) || idx < 0 || idx >= themes.length) idx = 0;
+
+  const apply = () => {
+    document.body.classList.remove("theme-green", "theme-amber", "theme-inverted");
+    if (themes[idx].cls) document.body.classList.add(themes[idx].cls);
+    if (btn) btn.innerText = themes[idx].label;
+    localStorage.setItem("codelab_theme_idx", String(idx));
+  };
+
+  if (btn) {
+    btn.addEventListener("click", () => {
+      idx = (idx + 1) % themes.length;
+      apply();
+      if (window.nokiaAudio) window.nokiaAudio.beep();
+    });
+  }
+
+  apply();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderCatalog();
   initCalculator();
+  initThemeSwitcher();
 });
