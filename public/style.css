@@ -865,3 +865,74 @@ footer a:hover {
   user-select: text;
   white-space: pre;
 }
+
+/* =============================================================================
+   Bitwise ALU & Register Sandbox
+   ============================================================================= */
+.alu-sandbox-section {
+  margin: 2rem 0;
+}
+
+.alu-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.alu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #000000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.9rem;
+  flex-wrap: wrap;
+}
+
+.alu-row-result {
+  border-color: var(--border-focus);
+  background: #050505;
+}
+
+.alu-reg-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  min-width: 95px;
+}
+
+.alu-bits-row {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.alu-bit-btn {
+  width: 28px;
+  height: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: #0a0a0a;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.alu-bit-btn.is-one {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  font-weight: 600;
+}
+
+.alu-meta-val {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #ffffff;
+  min-width: 90px;
+  text-align: right;
+}
