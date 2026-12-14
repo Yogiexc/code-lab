@@ -54,7 +54,14 @@ Embedded gaming engine strictly adhering to a 1-bit monochrome black-and-white L
 - Dependency-free procedural ASCII animation engine (`public/ascii_engine.js`) with declarative `<ascii-art>` custom web component support.
 - Includes real-time 3D Torus, 3D Cube, Harmonic Sine Wave, Matrix Rain, and EKG Pulse presets with adjustable FPS, pause/resume, and frame-copy controls.
 
-### 6. Signature and Milestone Workbench
+### 6. Bitwise ALU and Register Sandbox
+- Interactive 8-bit register matrix (`public/alu_lab.js`) supporting live bit toggling for Register A and B.
+- Real-time evaluation of `AND`, `OR`, `XOR`, `SHL`, `SHR`, and `NOT` operations with live `ZF`, `PF`, `SF`, and `POPCNT` hardware flags.
+
+### 7. Global CRT Theme Switcher
+- Persistent navbar display mode switcher cycling through Monochrome, Phosphor Green, Amber CRT, and Inverted contrast profiles.
+
+### 8. Signature and Milestone Workbench
 - **Co-Authored-By Generator**: Produces RFC-compliant Git trailers for collaborative achievements such as Pair Extraordinaire.
 - **Milestone Threshold Calculator**: Real-time progression estimation for tiered badges (Bronze, Silver, Gold).
 
@@ -90,6 +97,7 @@ code-lab/
 │   ├── nokia_suite.js                # Retro gaming suite runtime (8-in-1)
 │   ├── profile_inspector.js          # REST API audit, receipt, and PNG export
 │   ├── ascii_engine.js               # Procedural ASCII art & <ascii-art> component
+│   ├── alu_lab.js                    # Interactive 8-bit bitwise ALU & register sandbox
 │   └── terminal_console.js           # Interactive UNIX shell overlay
 ├── package.json                      # GitHub Packages registry configuration
 └── vercel.json                       # Production deployment specification
