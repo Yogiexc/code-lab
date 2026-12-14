@@ -90,6 +90,14 @@ proc exportAchievementsJson*(prCount, qaCount: int): string =
   j["achievements"] = achArr
   return $j
 
+proc calculateBadgeMask*(flags: openArray[bool]): int =
+  ## Encode active badge states into a compact integer bitmask
+  var mask = 0
+  for i, active in flags:
+    if active:
+      mask = mask or (1 shl i)
+  return mask
+
 when isMainModule:
   echo "=== GitBadge Nim Engine Initialization ==="
   echo "Pull Shark Tier: ", calculatePullSharkTier(16).tier
