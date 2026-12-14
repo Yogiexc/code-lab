@@ -34,4 +34,11 @@ defmodule GitBadge.Orchestrator do
       _ -> {:error, :unknown_badge}
     end
   end
+
+  @doc """
+  Returns OTP orchestrator runtime health status.
+  """
+  def health_check do
+    %{status: :ok, engine: :beam_otp, supported_badges: 7}
+  end
 end
