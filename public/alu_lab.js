@@ -38,6 +38,27 @@ class BitwiseAluSimulator {
 
     return res & 0xFF;
   }
+
+  popcount(val) {
+    let n = val & 0xFF;
+    let count = 0;
+    while (n > 0) {
+      count += n & 1;
+      n >>>= 1;
+    }
+    return count;
+  }
+
+  getFlags(val) {
+    const v = val & 0xFF;
+    const ones = this.popcount(v);
+    return {
+      ZF: v === 0 ? 1 : 0,
+      PF: ones % 2 === 0 ? 1 : 0,
+      SF: (v & 0x80) !== 0 ? 1 : 0,
+      POPCNT: ones
+    };
+  }
 }
 
 window.BitwiseAluSimulator = BitwiseAluSimulator;
