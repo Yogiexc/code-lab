@@ -207,6 +207,52 @@ git push origin feature-branch</pre>
       </div>
     </section>
 
+    <!-- Bitwise ALU & Register Sandbox -->
+    <section class="alu-sandbox-section" id="alu-sandbox-root">
+      <div class="workbench-card">
+        <div class="ascii-studio-header">
+          <div>
+            <span class="game-tag">asm_core / x86-64 ALU &amp; Zig POPCNT</span>
+            <h2 class="card-title" style="margin-top: 0.4rem;">Bitwise ALU &amp; Register Sandbox</h2>
+            <p class="card-desc" style="margin-bottom: 0;">
+              Click any bit in Register A or B to toggle state and inspect live hardware ALU flags.
+            </p>
+          </div>
+          <div class="nokia-action-bar">
+            <button class="nokia-tab alu-op-btn" data-op="AND">AND</button>
+            <button class="nokia-tab alu-op-btn" data-op="OR">OR</button>
+            <button class="nokia-tab alu-op-btn is-selected" data-op="XOR">XOR</button>
+            <button class="nokia-tab alu-op-btn" data-op="SHL">SHL</button>
+            <button class="nokia-tab alu-op-btn" data-op="SHR">SHR</button>
+            <button class="nokia-tab alu-op-btn" data-op="NOT">NOT</button>
+          </div>
+        </div>
+
+        <div class="alu-grid">
+          <div class="alu-row">
+            <span class="alu-reg-label">REG A (8-bit)</span>
+            <div class="alu-bits-row" id="alu-bits-a"></div>
+            <span class="alu-meta-val" id="alu-meta-a">0xAC (172)</span>
+          </div>
+          <div class="alu-row">
+            <span class="alu-reg-label">REG B (8-bit)</span>
+            <div class="alu-bits-row" id="alu-bits-b"></div>
+            <span class="alu-meta-val" id="alu-meta-b">0x35 (53)</span>
+          </div>
+          <div class="alu-row alu-row-result">
+            <span class="alu-reg-label">OUT (RAX)</span>
+            <div class="alu-bits-row" id="alu-bits-res"></div>
+            <span class="alu-meta-val" id="alu-meta-res">0x99 (153)</span>
+          </div>
+        </div>
+
+        <div class="nokia-footer-meta" style="margin-top: 0.9rem;">
+          <span>FLAGS: <strong id="alu-flags-out" style="color: #fff;">ZF:0  PF:1  SF:1  POPCNT:4</strong></span>
+          <span>Architecture: 8-bit Unsigned Register Simulation</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Live Profile Inspector Section -->
     <section class="inspector-section">
       <div class="workbench-card">
@@ -246,7 +292,8 @@ git push origin feature-branch</pre>
   <script src="nokia_suite.js?v=3.1.0"></script>
   <script src="profile_inspector.js?v=3.1.0"></script>
   <script src="terminal_console.js?v=3.1.0"></script>
-  <script src="ascii_engine.js?v=3.1.0"></script>
+  <script src="ascii_engine.js?v=3.2.0"></script>
+  <script src="alu_lab.js?v=3.2.0"></script>
   <script>
     // LCD filter toggle & audio tune hook
     document.addEventListener('DOMContentLoaded', () => {

@@ -59,9 +59,6 @@ class BitwiseAluSimulator {
       POPCNT: ones
     };
   }
-}
-
-window.BitwiseAluSimulator = BitwiseAluSimulator;
 
   formatByte(val) {
     const v = val & 0xFF;
@@ -72,6 +69,8 @@ window.BitwiseAluSimulator = BitwiseAluSimulator;
     };
   }
 }
+
+window.BitwiseAluSimulator = BitwiseAluSimulator;
 
 document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('alu-sandbox-root');
