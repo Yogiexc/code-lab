@@ -951,3 +951,24 @@ body.theme-amber {
 body.theme-inverted {
   filter: invert(1) hue-rotate(180deg);
 }
+
+/* =============================================================================
+   Memory Hex & Endianness Inspector
+   ============================================================================= */
+.hex-inspector-section {
+  margin: 2rem 0;
+}
+
+.hex-dump-pre {
+  margin-top: 0.85rem;
+  background: #000000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #ffffff;
+  overflow-x: auto;
+  white-space: pre;
+}
