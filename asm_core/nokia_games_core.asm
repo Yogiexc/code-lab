@@ -219,3 +219,14 @@ _alu_popcount_16:
     and     edx, 1
     xor     edx, 1                  ; 1 if even, 0 if odd
     ret
+
+; ------------------------------------------------------------------------------
+; 11. 32-bit Endianness Byte-Swap (Little <-> Big Endian)
+; Input : RDI = 32-bit unsigned integer
+; Output: RAX = Byte-swapped 32-bit integer
+; ------------------------------------------------------------------------------
+global _hex_bswap_32
+_hex_bswap_32:
+    mov     eax, edi
+    bswap   eax
+    ret
