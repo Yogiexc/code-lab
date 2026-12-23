@@ -254,6 +254,34 @@ git push origin feature-branch</pre>
       </div>
     </section>
 
+    <!-- Memory Hex & Endianness Inspector -->
+    <section class="hex-inspector-section">
+      <div class="workbench-card">
+        <div class="ascii-studio-header">
+          <div>
+            <span class="game-tag">zig_engine / memory_hex_dump.zig</span>
+            <h2 class="card-title" style="margin-top: 0.4rem;">Memory Hex &amp; Endianness Inspector</h2>
+            <p class="card-desc" style="margin-bottom: 0;">
+              Inspect live UTF-8 byte offsets, hexadecimal matrix, and 32-bit Little/Big Endian integers.
+            </p>
+          </div>
+          <div class="nokia-action-bar">
+            <button class="btn-nokia-tool hex-preset-btn" data-payload="CODE-LAB">CODE-LAB</button>
+            <button class="btn-nokia-tool hex-preset-btn" data-payload="Yogiexc@2026">Yogiexc</button>
+            <button class="btn-nokia-tool hex-preset-btn" data-payload="x86_64+Zig">x86_64+Zig</button>
+          </div>
+        </div>
+
+        <input type="text" id="hex-dump-input" class="form-control" value="CODE-LAB // x86-64" placeholder="Type any string or payload to inspect memory bytes..." spellcheck="false">
+        <pre id="hex-dump-output" class="hex-dump-pre"></pre>
+
+        <div class="nokia-footer-meta" style="margin-top: 0.75rem;">
+          <span id="hex-endian-meta">Bytes: 18  |  LE32: 0x45444F43  |  BE32: 0x434F4445</span>
+          <span>Encoding: UTF-8 Byte Stream</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Live Profile Inspector Section -->
     <section class="inspector-section">
       <div class="workbench-card">
