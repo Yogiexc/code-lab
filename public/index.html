@@ -166,6 +166,26 @@ git push origin feature-branch</pre>
           <span>Controls: Arrow Keys / WASD · Space / Enter to Action</span>
           <span>Display Profile: Pure Monochrome 1-bit Pixel Matrix</span>
         </div>
+
+        <!-- 8-Key Retro Chiptune Synth Pad -->
+        <div class="synth-pad-bar">
+          <span class="synth-label">8-BIT SYNTH PAD:</span>
+          <div class="synth-keys">
+            <button class="synth-key-btn" data-freq="523.25">C5</button>
+            <button class="synth-key-btn" data-freq="587.33">D5</button>
+            <button class="synth-key-btn" data-freq="659.25">E5</button>
+            <button class="synth-key-btn" data-freq="698.46">F5</button>
+            <button class="synth-key-btn" data-freq="783.99">G5</button>
+            <button class="synth-key-btn" data-freq="880.00">A5</button>
+            <button class="synth-key-btn" data-freq="987.77">B5</button>
+            <button class="synth-key-btn" data-freq="1046.50">C6</button>
+          </div>
+          <div class="synth-presets">
+            <button id="btn-synth-tetris" class="btn-nokia-tool">Tetris</button>
+            <button id="btn-synth-coin" class="btn-nokia-tool">Coin</button>
+            <button id="btn-synth-lvl" class="btn-nokia-tool">Level Up</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -351,6 +371,20 @@ git push origin feature-branch</pre>
           window.nokiaAudio.playNokiaTune();
         });
       }
+
+      // 8-Key Chiptune Synth Pad bindings
+      document.querySelectorAll('.synth-key-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = parseFloat(btn.dataset.freq || '523.25');
+          if (window.nokiaAudio) window.nokiaAudio.playNote(f);
+        });
+      });
+      const tetrisBtn = document.getElementById('btn-synth-tetris');
+      const coinBtn = document.getElementById('btn-synth-coin');
+      const lvlBtn = document.getElementById('btn-synth-lvl');
+      if (tetrisBtn) tetrisBtn.addEventListener('click', () => window.nokiaAudio?.playTetrisTheme());
+      if (coinBtn) coinBtn.addEventListener('click', () => window.nokiaAudio?.playCoin());
+      if (lvlBtn) lvlBtn.addEventListener('click', () => window.nokiaAudio?.playLevelUp());
 
       // Initialize Animated ASCII Art Studio
       if (window.AsciiArtEngine) {
