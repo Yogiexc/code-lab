@@ -74,6 +74,12 @@ pub fn rotr8(val: u8, shift: u3) u8 {
     return std.math.rotr(u8, val, shift);
 }
 
+/// Convert a single byte to 2-character uppercase hexadecimal representation
+pub fn byteToHex(b: u8) [2]u8 {
+    const hex_chars = "0123456789ABCDEF";
+    return .{ hex_chars[b >> 4], hex_chars[b & 0x0F] };
+}
+
 pub fn main() !void {
     const stdout = std.io.getStdOut().writer();
     try stdout.print("=== GitBadge Low-Level Zig Engine Active ===\n", .{});
