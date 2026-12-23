@@ -81,8 +81,52 @@ class CommandPalette {
   }
 
   bindEvents() {
-    // Placeholder for keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        this.toggle();
+      } else if (e.key === 'Escape' && this.isOpen) {
+        this.toggle(false);
+      }
+    });
+
+    const input = document.getElementById('cmd-palette-input');
+    const modal = document.getElementById('cmd-palette-modal');
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) this.toggle(false);
+      });
+    }
+
+    if (input) {
+      input.addEventListener('input', () => {
+        this.selectedIdx = 0;
+        this.renderList();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        const items = this.getFiltered();
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          this.selectedIdx = (this.selectedIdx + 1) % Math.max(1, items.length);
+          this.renderList();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          this.selectedIdx = (this.selectedIdx - 1 + Math.max(1, items.length)) % Math.max(1, items.length);
+          this.renderList();
+        } else if (e.key === 'Enter' && items[this.selectedIdx]) {
+          e.preventDefault();
+          items[this.selectedIdx].run();
+          this.toggle(false);
+        }
+      });
+    }
   }
 }
 
 window.CommandPalette = CommandPalette;
+
+document.addEventListener('DOMContentLoaded', () => {
+  window.commandPalette = new CommandPalette();
+});
