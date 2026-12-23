@@ -24,7 +24,7 @@ Available system commands:
   uptime      - Session uptime and load status
   ls          - Directory structure inspection
   clear       - Clear terminal output stream
-  stats       - View high score records of Nokia arcade games\n  theme       - Switch CRT display tint (green, amber, reset)\n  sponsor     - View GitHub Sponsors maintainer link & tiers\n  ascii       - Render live ASCII art frame (torus, cube, wave, matrix, pulse)\n  alu         - Evaluate 8-bit bitwise ALU math (e.g. alu xor 172 53)\n  clear-scores- Reset all Nokia arcade high scores\n  exit        - Close this terminal overlay`,
+  stats       - View high score records of Nokia arcade games\n  theme       - Switch CRT display tint (green, amber, reset)\n  sponsor     - View GitHub Sponsors maintainer link & tiers\n  ascii       - Render live ASCII art frame (torus, cube, wave, matrix, pulse)\n  alu         - Evaluate 8-bit bitwise ALU math (e.g. alu xor 172 53)\n  clear-scores- Reset all Nokia arcade high scores\n  hex         - Dump UTF-8 string bytes in hex matrix (e.g. hex Yogiexc)\n  exit        - Close this terminal overlay`,
       arch: () => `
 [ARCHITECTURAL MATRIX]
   L0: x86-64 Machine Assembly (NASM ALU Registers)
@@ -214,6 +214,14 @@ STATUS    : Operational (Vercel Live CDN)`,
         }
         temp.setPreset(p);
         return temp.presets[p]();
+      },
+
+      hex: (text) => {
+        const str = (text || 'CODE-LAB').trim();
+        if (!window.HexDumpInspector) return 'HexDumpInspector offline.';
+        const insp = new window.HexDumpInspector();
+        const info = insp.readEndian32(str);
+        return insp.formatDump(str) + `\n[LE32: ${info.leHex} | BE32: ${info.beHex}]`;
       },
 
       'clear-scores': () => {
