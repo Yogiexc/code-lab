@@ -1022,3 +1022,65 @@ body.theme-inverted {
   display: flex;
   gap: 0.4rem;
 }
+
+/* =============================================================================
+   Global Command Palette (Ctrl+K)
+   ============================================================================= */
+#cmd-palette-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 14vh;
+  z-index: 9999;
+}
+
+#cmd-palette-modal.cmd-palette-hidden {
+  display: none;
+}
+
+.cmd-palette-box {
+  width: 92%;
+  max-width: 540px;
+  background: #080808;
+  border: 1px solid var(--border-focus);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+}
+
+.cmd-palette-input {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  background: #000000;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.cmd-palette-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.cmd-palette-item {
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 1px solid #121212;
+}
+
+.cmd-palette-item:hover,
+.cmd-palette-item.is-active {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 600;
+}
