@@ -76,6 +76,10 @@ fn main() {
 			println('{"status":"ok","badges_count":${guides.len}}')
 			return
 		}
+		if query == '--version' || query == '-v' {
+			println('gitbadge-cli v1.4.0 (Vlang)')
+			return
+		}
 		for g in guides {
 			if g.id == query {
 				println('Badge      : ${g.title}')
