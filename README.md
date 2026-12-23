@@ -61,7 +61,15 @@ Embedded gaming engine strictly adhering to a 1-bit monochrome black-and-white L
 ### 7. Global CRT Theme Switcher
 - Persistent navbar display mode switcher cycling through Monochrome, Phosphor Green, Amber CRT, and Inverted contrast profiles.
 
-### 8. Signature and Milestone Workbench
+### 8. Memory Hex and Endianness Inspector
+- Live UTF-8 byte-stream hex dump viewer (`public/hex_dump.js`) with address offsets, hexadecimal matrix, and ASCII column readout.
+- Real-time 32-bit Little Endian (`LE32`) and Big Endian (`BE32`) integer decoding.
+
+### 9. Global Command Palette and Chiptune Synth Pad
+- Keyboard-driven `Ctrl+K` / `Cmd+K` command palette (`public/command_palette.js`) for instant section jumping and action execution.
+- Interactive 8-key Web Audio API synth pad (`C5` to `C6`) with Tetris, Coin, and Level Up chiptune presets.
+
+### 10. Signature and Milestone Workbench
 - **Co-Authored-By Generator**: Produces RFC-compliant Git trailers for collaborative achievements such as Pair Extraordinaire.
 - **Milestone Threshold Calculator**: Real-time progression estimation for tiered badges (Bronze, Silver, Gold).
 
@@ -98,6 +106,8 @@ code-lab/
 │   ├── profile_inspector.js          # REST API audit, receipt, and PNG export
 │   ├── ascii_engine.js               # Procedural ASCII art & <ascii-art> component
 │   ├── alu_lab.js                    # Interactive 8-bit bitwise ALU & register sandbox
+│   ├── hex_dump.js                   # Memory hex dump & Little/Big Endian inspector
+│   ├── command_palette.js            # Global Ctrl+K quick navigation palette
 │   └── terminal_console.js           # Interactive UNIX shell overlay
 ├── package.json                      # GitHub Packages registry configuration
 └── vercel.json                       # Production deployment specification
