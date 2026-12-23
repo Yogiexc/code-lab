@@ -41,4 +41,11 @@ defmodule GitBadge.Orchestrator do
   def health_check do
     %{status: :ok, engine: :beam_otp, supported_badges: 7}
   end
+
+  @doc """
+  Formats a binary payload into an uppercase hexadecimal digest string.
+  """
+  def format_hex_digest(data) when is_binary(data) do
+    Base.encode16(data, case: :upper)
+  end
 end
