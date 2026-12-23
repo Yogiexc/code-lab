@@ -44,6 +44,7 @@ class NokiaSoundEngine {
   }
 
   // Extended 8-bit Retro Game Sound Effects
+  playNote(freq) { this.playTone(freq, 140, 'square'); }
   keyClick() { this.playTone(1100, 18, 'triangle'); }
   themeSwitch() { this.playTone(660, 45, 'sine'); }
   shoot() { this.playTone(720, 45, 'square'); }
