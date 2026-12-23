@@ -91,6 +91,32 @@ class NokiaSoundEngine {
       timeOffset += note.d * 1.15;
     });
   }
+
+  playCoin() {
+    this.playTone(987.77, 70, 'square');
+    setTimeout(() => this.playTone(1318.51, 220, 'square'), 75);
+  }
+
+  playLevelUp() {
+    [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+      setTimeout(() => this.playTone(f, 100, 'square'), i * 95);
+    });
+  }
+
+  playTetrisTheme() {
+    const notes = [
+      { f: 659.25, d: 220 }, { f: 493.88, d: 110 }, { f: 523.25, d: 110 },
+      { f: 587.33, d: 220 }, { f: 523.25, d: 110 }, { f: 493.88, d: 110 },
+      { f: 440.00, d: 220 }, { f: 440.00, d: 110 }, { f: 523.25, d: 110 },
+      { f: 659.25, d: 220 }, { f: 587.33, d: 110 }, { f: 523.25, d: 110 },
+      { f: 493.88, d: 330 }
+    ];
+    let t = 0;
+    notes.forEach(n => {
+      setTimeout(() => this.playTone(n.f, n.d * 0.85, 'square'), t);
+      t += n.d;
+    });
+  }
 }
 
 window.nokiaAudio = new NokiaSoundEngine();
