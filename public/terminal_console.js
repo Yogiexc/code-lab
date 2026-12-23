@@ -24,7 +24,7 @@ Available system commands:
   uptime      - Session uptime and load status
   ls          - Directory structure inspection
   clear       - Clear terminal output stream
-  stats       - View high score records of Nokia arcade games\n  theme       - Switch CRT display tint (green, amber, reset)\n  sponsor     - View GitHub Sponsors maintainer link & tiers\n  ascii       - Render live ASCII art frame (torus, cube, wave, matrix, pulse)\n  alu         - Evaluate 8-bit bitwise ALU math (e.g. alu xor 172 53)\n  clear-scores- Reset all Nokia arcade high scores\n  hex         - Dump UTF-8 string bytes in hex matrix (e.g. hex Yogiexc)\n  exit        - Close this terminal overlay`,
+  stats       - View high score records of Nokia arcade games\n  theme       - Switch CRT display tint (green, amber, reset)\n  sponsor     - View GitHub Sponsors maintainer link & tiers\n  ascii       - Render live ASCII art frame (torus, cube, wave, matrix, pulse)\n  alu         - Evaluate 8-bit bitwise ALU math (e.g. alu xor 172 53)\n  clear-scores- Reset all Nokia arcade high scores\n  hex         - Dump UTF-8 string bytes in hex matrix (e.g. hex Yogiexc)\n  synth       - Play 8-bit chiptune preset (nokia, tetris, coin, levelup)\n  exit        - Close this terminal overlay`,
       arch: () => `
 [ARCHITECTURAL MATRIX]
   L0: x86-64 Machine Assembly (NASM ALU Registers)
@@ -214,6 +214,16 @@ STATUS    : Operational (Vercel Live CDN)`,
         }
         temp.setPreset(p);
         return temp.presets[p]();
+      },
+
+      synth: (preset) => {
+        const p = (preset || 'tetris').toLowerCase().trim();
+        if (!window.nokiaAudio) return 'Audio engine offline.';
+        if (p === 'nokia') { window.nokiaAudio.playNokiaTune(); return 'Playing Nokia 3310 Gran Vals...'; }
+        if (p === 'tetris') { window.nokiaAudio.playTetrisTheme(); return 'Playing Tetris 8-bit Theme...'; }
+        if (p === 'coin') { window.nokiaAudio.playCoin(); return 'Playing Retro Coin SFX...'; }
+        if (p === 'levelup') { window.nokiaAudio.playLevelUp(); return 'Playing Level Up Chiptune...'; }
+        return 'Usage: synth <nokia|tetris|coin|levelup>';
       },
 
       hex: (text) => {
