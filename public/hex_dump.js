@@ -37,6 +37,25 @@ class HexDumpInspector {
 
     return lines.length > 0 ? lines.join('\n') : '0x0000  |  (empty buffer)';
   }
+
+  readEndian32(str) {
+    const bytes = this.encodeUtf8(str);
+    const b0 = bytes[0] || 0;
+    const b1 = bytes[1] || 0;
+    const b2 = bytes[2] || 0;
+    const b3 = bytes[3] || 0;
+
+    const little = ((b3 << 24) | (b2 << 16) | (b1 << 8) | b0) >>> 0;
+    const big = ((b0 << 24) | (b1 << 16) | (b2 << 8) | b3) >>> 0;
+
+    return {
+      totalBytes: bytes.length,
+      leHex: '0x' + little.toString(16).toUpperCase().padStart(8, '0'),
+      beHex: '0x' + big.toString(16).toUpperCase().padStart(8, '0'),
+      leDec: little,
+      beDec: big
+    };
+  }
 }
 
 window.HexDumpInspector = HexDumpInspector;
