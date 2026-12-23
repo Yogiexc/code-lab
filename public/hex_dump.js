@@ -59,3 +59,33 @@ class HexDumpInspector {
 }
 
 window.HexDumpInspector = HexDumpInspector;
+
+document.addEventListener('DOMContentLoaded', () => {
+  const input = document.getElementById('hex-dump-input');
+  const output = document.getElementById('hex-dump-output');
+  const metaEl = document.getElementById('hex-endian-meta');
+  if (!input || !output) return;
+
+  const inspector = new HexDumpInspector();
+
+  const update = () => {
+    const val = input.value || '';
+    output.textContent = inspector.formatDump(val);
+    if (metaEl) {
+      const info = inspector.readEndian32(val);
+      metaEl.innerText = `Bytes: ${info.totalBytes}  |  LE32: ${info.leHex}  |  BE32: ${info.beHex}`;
+    }
+  };
+
+  input.addEventListener('input', update);
+
+  document.querySelectorAll('.hex-preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      input.value = btn.dataset.payload || '';
+      if (window.nokiaAudio) window.nokiaAudio.keyClick();
+      update();
+    });
+  });
+
+  update();
+});
